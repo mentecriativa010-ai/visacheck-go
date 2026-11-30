@@ -37,8 +37,9 @@ export type ParecerStatus =
   | "reprovado";
 
 export type Norma =
-  | "NBR 9050"
-  | "RDC 50"
+  | "NBR 9050/2020"
+  | "RDC 050/2002"
+  | "RDC 1002/2025"
   | "RDC 15"
   | "RDC 63"
   | "RDC 51"
@@ -102,6 +103,7 @@ export interface RegraRegulatoria {
   codigo: string;
   nome: string;
   norma: Norma | string;
+  referencia_legal: string;
   categoria: RegraCategoria;
   ambiente_aplicavel: string[];
   tipo_validacao: TipoValidacao;
@@ -137,11 +139,18 @@ export interface ChecklistItem {
   inconformes: number;
 }
 
+export interface PlanoDeAcao {
+  item: string;
+  norma: string;
+  sugestao: string;
+}
+
 export interface Parecer {
   status_final: ParecerStatus;
   risco_sanitario: "baixo" | "moderado" | "alto" | "critico";
   impacto_regulatorio: string;
   resumo_executivo: string;
+  plano_de_acao: PlanoDeAcao[];
   checklist: ChecklistItem[];
 }
 

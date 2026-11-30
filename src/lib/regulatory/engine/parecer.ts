@@ -40,28 +40,43 @@ export function gerarParecer(
     .filter((r) => r.status !== "conforme")
     .sort((a, b) => severidadeRank(b) - severidadeRank(a))
     .slice(0, 3)
-    .map((r) => regrasMap.get(r.regra_id)?.nome ?? r.regra_id);
+    .map((r) => {
+      const regra = regrasMap.get(r.regra_id);
+      return regra ? `${regra.nome} (${regra.referencia_legal})` : r.regra_id;
+    });
 
   const impactos: Record<ParecerStatus, string> = {
-    aprovado: "Projeto apto à aprovação sanitária.",
-    parcialmente_conforme: "Projeto aprovável com ajustes pontuais em itens críticos.",
-    revisao_necessaria: "Projeto requer revisão técnica antes do protocolo regulatório.",
-    reprovado: "Projeto contém inconformidades bloqueantes — não passível de aprovação.",
+    aprovado: "Projeto compatível com as normas técnicas vigentes (RDC 050/2002, RDC 1002/2025, NBR 9050/2020).",
+    parcialmente_conforme: "Projeto em conformidade parcial. Recomenda-se ajustes em itens críticos para garantir a aprovação conforme a RDC 050/2002 e NBR 9050/2020.",
+    revisao_necessaria: "Projeto em desacordo com requisitos da RDC 050/2002 e/ou NBR 9050/2020. Revisão técnica obrigatória antes do protocolo.",
+    reprovado: "Projeto com não conformidades bloqueantes perante a RDC 050/2002 e normas sanitárias vigentes. Bloqueado para protocolo.",
   };
 
   const resumo =
-    `Score geral ${score.score_geral}/100. ` +
-    `Acessibilidade ${score.score_acessibilidade}/100, ` +
-    `Fluxo sanitário ${score.score_fluxo}/100. ` +
+    `Score geral: ${score.score_geral}/100. ` +
+    `Acessibilidade (NBR 9050/2020): ${score.score_acessibilidade}/100. ` +
+    `Fluxo sanitário (RDC 050/2002): ${score.score_fluxo}/100. ` +
     (principais.length
-      ? `Principais não conformidades: ${principais.join("; ")}.`
+      ? `Principais itens de atenção: ${principais.join("; ")}.`
       : "Nenhuma não conformidade relevante identificada.");
+
+  const plano_de_acao: PlanoDeAcao[] = resultados
+    .filter((r) => r.status !== "conforme")
+    .map((r) => {
+      const regra = regrasMap.get(r.regra_id);
+      return {
+        item: regra?.nome ?? "Item desconhecido",
+        norma: regra ? `${regra.norma} (${regra.referencia_legal})` : "Norma não especificada",
+        sugestao: regra?.sugestao_corretiva ?? "Revisar diretrizes da Vigilância Sanitária para este item.",
+      };
+    });
 
   return {
     status_final: status,
     risco_sanitario: risco,
     impacto_regulatorio: impactos[status],
     resumo_executivo: resumo,
+    plano_de_acao,
     checklist,
   };
 }

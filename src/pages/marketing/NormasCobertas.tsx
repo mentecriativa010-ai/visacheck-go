@@ -5,19 +5,19 @@ import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 
 const normas = [
   {
-    codigo: "RDC-50/2002",
+    codigo: "RDC 050/2002",
     tema: "Infraestrutura física de estabelecimentos de saúde",
     descricao:
       "Define os requisitos físico-funcionais mínimos de cada tipo de ambiente — dimensões, instalações, fluxos — para construção, ampliação ou reforma de estabelecimentos de saúde.",
   },
   {
-    codigo: "NBR 9050:2020",
+    codigo: "NBR 9050/2020",
     tema: "Acessibilidade a edificações e espaços",
     descricao:
       "Estabelece os critérios técnicos de acessibilidade para pessoas com deficiência ou mobilidade reduzida em edificações, mobiliário e espaços urbanos.",
   },
   {
-    codigo: "RDC-1002/2025",
+    codigo: "RDC 1002/2025",
     tema: "Boas práticas em serviços odontológicos",
     descricao:
       "Estabelece os requisitos sanitários específicos para o funcionamento de consultórios e clínicas odontológicas.",
@@ -47,7 +47,7 @@ export default function NormasCobertas() {
     <div className="min-h-screen bg-[#F7F4EC] font-body">
       <SEO
         title="Normas cobertas — VISAcheck GO"
-        description="Veja as 6 normas da ANVISA e ABNT verificadas pelo VISAcheck GO: RDC-50, NBR 9050, RDC-1002 e outras."
+        description="Veja as 6 normas da ANVISA e ABNT verificadas pelo VISAcheck GO: RDC 050/2002, NBR 9050/2020, RDC 1002/2025 e outras."
       />
       <MarketingNavbar />
 

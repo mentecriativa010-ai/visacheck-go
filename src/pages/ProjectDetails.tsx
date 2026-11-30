@@ -31,7 +31,8 @@ interface NaoConformidade {
   severidade: "bloqueante" | "critico" | "atencao" | "informativo";
   norma: string;
   descricao: string;
-  sugestao: string;
+  referencia_legal: string; // Nova coluna
+  sugestao: string; // Consultoria automatizada
 }
 
 interface ValidacaoCategoria {
@@ -136,7 +137,8 @@ export default function ProjectDetails() {
             severidade: "atencao" as const,
             norma: regra?.norma_origem || "ANVISA",
             descricao: regra?.descricao || "Não conformidade detectada.",
-            sugestao: regra?.artigo_referencia || "Consulte a norma vigente."
+            referencia_legal: regra?.referencia_legal || "Consulte a norma vigente.",
+            sugestao: v.sugestao || "Revisar diretrizes da Vigilância Sanitária."
           };
         }));
         // Motivos de "não aplicável" que não devem virar pendência visível no relatório:
@@ -701,9 +703,15 @@ export default function ProjectDetails() {
                           <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Detalhamento</span>
                           <p className="text-xs text-foreground/80 leading-relaxed bg-muted/50 border border-border p-3 rounded-lg">{nc.descricao}</p>
                         </div>
-                        <div className="border border-green-200 dark:border-green-800 bg-green-50/30 dark:bg-green-950/20 p-4 rounded-lg space-y-1.5">
-                          <span className="text-[10px] font-bold text-[#16A34A] dark:text-green-400 uppercase tracking-wider block">Referência</span>
-                          <p className="text-xs text-foreground font-medium">{nc.sugestao}</p>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="border border-muted-foreground/20 p-4 rounded-lg space-y-1.5">
+                            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Referência Legal</span>
+                            <p className="text-xs text-foreground font-medium">{nc.referencia_legal}</p>
+                          </div>
+                          <div className="border border-green-200 dark:border-green-800 bg-green-50/30 dark:bg-green-950/20 p-4 rounded-lg space-y-1.5">
+                            <span className="text-[10px] font-bold text-[#16A34A] dark:text-green-400 uppercase tracking-wider block">Sugestão de Correção</span>
+                            <p className="text-xs text-foreground font-medium">{nc.sugestao}</p>
+                          </div>
                         </div>
                       </div>
                     ))}

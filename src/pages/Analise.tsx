@@ -366,7 +366,11 @@ export default function Analise() {
           resp === "nao_conforme" ? (observacoesUsar[r.id] || "Não conformidade identificada") :
           (observacoesUsar[r.id] || "Não aplicável ao projeto/ambiente analisado.");
         return {
-          projeto_id: proj.id, regra_id: r.id, status, observacao,
+          projeto_id: proj.id, 
+          regra_id: r.id, 
+          status, 
+          observacao: observacoesUsar[r.id] || (resp === "conforme" ? "Conforme verificação" : "Não conformidade identificada"),
+          sugestao: resp === "nao_conforme" ? (r.sugestao_corretiva || "Revisar diretrizes da Vigilância Sanitária.") : null,
           motivo_na: resp === "nao_aplicavel" ? (motivosUsar[r.id] ?? null) : null,
           no_limite: false,
         };
