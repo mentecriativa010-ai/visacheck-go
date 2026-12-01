@@ -400,11 +400,23 @@ export default function ProjectDetails() {
         autoTable(doc, {
           startY: y,
           head: [["Código", "Norma", "Descrição", "Referência Legal", "Sugestão"]],
-          body: naoconformidades.map(nc => [nc.codigo, nc.norma, nc.descricao, nc.referencia_legal, nc.sugestao]),
+          body: naoconformidades.map(nc => [
+            nc.codigo, 
+            nc.norma, 
+            nc.descricao, 
+            nc.referencia_legal, 
+            nc.sugestao
+          ]),
           theme: "grid",
           headStyles: { fillColor: VERMELHO, textColor: 255, fontSize: 9, fontStyle: "bold" },
           bodyStyles: { fontSize: 8.5, textColor: ESCURO },
-          columnStyles: { 0: { cellWidth: 20 }, 1: { cellWidth: 24 }, 2: { cellWidth: 60 }, 3: { cellWidth: 40 }, 4: { cellWidth: 38 } },
+          columnStyles: { 
+            0: { cellWidth: 15 }, 
+            1: { cellWidth: 20 }, 
+            2: { cellWidth: 65 }, 
+            3: { cellWidth: 35 }, 
+            4: { cellWidth: 35 } 
+          },
           margin: { left: MARGEM, right: MARGEM },
         });
         y = (doc as any).lastAutoTable.finalY + 10;
