@@ -383,44 +383,32 @@ export default function ProjectDetails() {
       });
       y = (doc as any).lastAutoTable.finalY + 10;
 
-      // Não-Conformidades
-      if (y > 250) { doc.addPage(); y = 18; }
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(11.5);
-      doc.setTextColor(...AZUL);
-      doc.text(`Não-Conformidades (${naoconformidades.length})`, MARGEM, y);
-      y += 6;
-      if (naoconformidades.length === 0) {
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(9.5);
-        doc.setTextColor(...VERDE);
-        doc.text("Nenhuma irregularidade identificada — o projeto atende a todas as especificações verificadas.", MARGEM, y);
-        y += 10;
-      } else {
-        autoTable(doc, {
-          startY: y,
-          head: [["Código", "Norma", "Descrição", "Referência Legal", "Sugestão"]],
-          body: naoconformidades.map(nc => [
-            nc.codigo, 
-            nc.norma, 
-            nc.descricao, 
-            nc.referencia_legal, 
-            nc.sugestao
-          ]),
-          theme: "grid",
-          headStyles: { fillColor: VERMELHO, textColor: 255, fontSize: 9, fontStyle: "bold" },
-          bodyStyles: { fontSize: 8.5, textColor: ESCURO },
-          columnStyles: { 
-            0: { cellWidth: 15 }, 
-            1: { cellWidth: 20 }, 
-            2: { cellWidth: 65 }, 
-            3: { cellWidth: 35 }, 
-            4: { cellWidth: 35 } 
-          },
-          margin: { left: MARGEM, right: MARGEM },
-        });
-        y = (doc as any).lastAutoTable.finalY + 10;
-      }
+      // Tabela de Não-Conformidades
+      // FORÇAMOS o mapeamento direto aqui para garantir que os campos novos apareçam
+      const tabelaDados = naoconformidades.map(nc => [
+        nc.codigo || "-",
+        nc.norma || "-",
+        nc.descricao || "-",
+        nc.referencia_legal || "N/A",
+        nc.sugestao || "Revisar diretrizes da Vigilância Sanitária."
+      ]);
+
+      autoTable(doc, {
+        startY: 30,
+        head: [["Código", "Norma", "Descrição", "Referência Legal", "Sugestão"]],
+        body: tabelaDados,
+        theme: "grid",
+        headStyles: { fillColor: VERMELHO },
+        bodyStyles: { fontSize: 8 },
+        columnStyles: { 
+          0: { cellWidth: 15 }, 
+          1: { cellWidth: 20 }, 
+          2: { cellWidth: 60 }, 
+          3: { cellWidth: 40 }, 
+          4: { cellWidth: 47 } 
+        },
+        margin: { left: MARGEM, right: MARGEM },
+      });
 
       // Pareceres Técnicos por Norma
       if (y > 250) { doc.addPage(); y = 18; }
